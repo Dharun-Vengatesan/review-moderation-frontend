@@ -1,28 +1,53 @@
 # Review Moderation Platform — Frontend (FSD-04)
 
-Standalone React + Vite frontend for the **Review Moderation Platform**.
+Standalone React + Vite frontend for the **Review Moderation Platform**, featuring JWT authentication, role-based dashboards (`USER` and `MODERATOR`), duplicate-submission error feedback, and dynamic database-backed status updates.
 
 ---
 
-## Features
+## Live Deployment Links
 
-- **Login & Registration Pages**: Authenticates `USER` and `MODERATOR` accounts via JWT.
-- **Role-Based Protected Routes**: Enforces role-based views using `ProtectedRoute` (`/user` for `USER`, `/moderator` for `MODERATOR`).
-- **User Dashboard**: Submit reviews (with backend duplicate-item error handling) and view live moderation statuses (`PENDING`, `APPROVED`, `REJECTED`).
-- **Moderator Dashboard**: Filter all submitted reviews and approve/reject with optional moderation notes.
-- **SPA Routing Ready**: Includes `vercel.json` and `public/_redirects` for direct route reloads on Vercel and Netlify.
+- **Live Frontend URL (Vercel)**: https://review-moderation-frontend-phi.vercel.app
+- **Live Backend URL (Render)**: https://review-moderation-backend-85pr.onrender.com
+- **Backend GitHub Repo**: https://github.com/Dharun-Vengatesan/review-moderation-backend
 
 ---
 
-## Tech Stack
+## Tech Stack Used
 
 - React 18, Vite 6
-- React Router DOM 7
-- Axios
+- React Router DOM 7 (`BrowserRouter` + `ProtectedRoute`)
+- Axios (JWT `Authorization: Bearer <token>` interceptor)
+- Deployed on Vercel (`vercel.json` + `public/_redirects` for SPA routing)
 
 ---
 
-## Running Locally
+## User Roles and Permissions
+
+| View / Action | `USER` | `MODERATOR` |
+| --- | :---: | :---: |
+| `/register` & `/login` | Yes | `/login` only |
+| `/user` (`UserDashboard`) — Submit review & track own statuses | Yes | Redirected to `/moderator` |
+| `/moderator` (`ModeratorDashboard`) — Filter all reviews & Approve/Reject | Redirected to `/user` | Yes |
+
+### Demo Moderator Credentials
+- **Email**: `moderator@reviewplatform.com`
+- **Password**: `Moderator@123`
+
+---
+
+## Backend API Endpoints Consumed
+
+- `POST /api/auth/register` — Register `USER`
+- `POST /api/auth/login` — Authenticate `USER` or `MODERATOR`
+- `GET /api/auth/me` — Verify active JWT session
+- `POST /api/reviews` — Submit review (`409` on duplicate item)
+- `GET /api/reviews/my` — Fetch logged-in user's reviews & statuses
+- `GET /api/moderator/reviews` — Fetch all reviews across users
+- `PATCH /api/moderator/reviews/:id` — Approve or reject a review
+
+---
+
+## Steps to Run Locally
 
 ### 1. Configure Environment Variables
 
@@ -39,17 +64,10 @@ npm install
 npm run dev
 ```
 
+Open `http://localhost:5173`.
+
 ### 3. Production Build
 
 ```bash
 npm run build
 ```
-
----
-
-## Deploying (Vercel / Netlify)
-
-1. Connect this repository (`https://github.com/Dharun-Vengatesan/review-moderation-frontend`).
-2. Set build command to `npm run build` and output directory to `dist`.
-3. Add environment variable `VITE_API_BASE_URL=https://<your-live-backend-url>/api`.
-4. Ensure your backend `CORS_ORIGIN` includes your deployed frontend URL.
