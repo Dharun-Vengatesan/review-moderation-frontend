@@ -23,6 +23,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login')) {
       localStorage.removeItem('rmp_token');
       localStorage.removeItem('rmp_user');
+      window.dispatchEvent(new Event('rmp:unauthorized'));
     }
     return Promise.reject(error);
   }
