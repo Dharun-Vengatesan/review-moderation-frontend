@@ -39,6 +39,8 @@ Standalone React + Vite frontend for the **Review Moderation Platform**, featuri
 
 - `POST /api/auth/register` — Register `USER`
 - `POST /api/auth/login` — Authenticate `USER` or `MODERATOR`
+- `POST /api/auth/forgot-password` — Request single-use password reset token
+- `POST /api/auth/reset-password` — Reset password using reset token
 - `GET /api/auth/me` — Verify active JWT session
 - `POST /api/reviews` — Submit review (`409` on duplicate item)
 - `GET /api/reviews/my` — Fetch logged-in user's reviews & statuses
